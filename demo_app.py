@@ -25,9 +25,9 @@ def gemini(prompt: str, key: str, max_tokens: int = 1200) -> str:
     prompt = prompt[:5000]
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0.3, "maxOutputTokens": max_tokens}}
-    req = urllib.request.Request(f"{url}?key={key}",
+    req = urllib.request.Request(url,
         data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"})
+        headers={"Content-Type": "application/json", "x-goog-api-key": key})
     try:
         ctx = ssl.create_default_context()
         with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
